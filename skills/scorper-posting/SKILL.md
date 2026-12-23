@@ -43,6 +43,23 @@ are not on this account yet, and the automations below still are.
 - `scorper_generate_carousel` (tweet-style by default, or `template` for an
   image-led creative template), `scorper_preview_link`, `scorper_check_credits`
 
+What to know when generating:
+- With no look named, it makes tweet style in their saved theme (40 credits).
+  `theme: "dark"` or `"light"` overrides it for one carousel. Creative
+  templates cost 120 credits and need Max or above. If they did not say which
+  look they want, tweet style is the safe pick, and it is worth mentioning
+  that other templates exist.
+- Nothing is too long to send. `topic` is a line or two; notes, an article or
+  a slide-by-slide outline go in `brief`.
+- When the words are already decided, send them in `slides`
+  (`[{headline, body}]`, 2 to 11). Scorper renders them as written and adds
+  nothing. Same call to change a line after a first version.
+- `closing_slide: false` ends the carousel on its last point, with no
+  "Follow for more" slide.
+- The images that come back are the finished Scorper render. If you rebuild
+  or relayout them yourself, say so when you show them: that result is your
+  own design, and they should not take it for a Scorper template.
+
 ## The rules that matter
 
 1. **While you are talking to them, read it back before it goes out**:
