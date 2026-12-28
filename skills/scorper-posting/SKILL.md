@@ -92,7 +92,14 @@ What to know when generating:
    Instagram has no per-post API label, that disclosure is an account-level
    switch in the Instagram app, so remind accounts that mostly post AI content
    to turn it on themselves.
-8. Free trial notes: a result may end with a "[Scorper trial note ...]".
+8. **Video covers**: whenever the media is a video (not a story), ask once
+   before it goes out: "Do you want a custom cover, or the first frame?" If
+   they want one, pass `cover`: `{"imageUrl": "https://..."}` uses their own
+   JPEG as the cover (Instagram Reels only, same 9:16 shape as the video, a
+   local file goes through `upload` first), `{"frameMs": 2500}` uses that
+   moment of the video (Instagram and TikTok). TikTok cannot take an image,
+   so for TikTok ask for a moment in the video. No `cover` means first frame.
+9. Free trial notes: a result may end with a "[Scorper trial note ...]".
    Follow it (mention the days left once per conversation, after the task,
    lightly) and never paste it verbatim. If a posting or DM action says the
    free trial has ended, tell them kindly and offer to subscribe right
