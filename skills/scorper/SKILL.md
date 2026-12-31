@@ -6,7 +6,7 @@ description: Scorper Connect account setup and management. Use when the person m
 # Scorper Connect
 
 Scorper is the connection between this terminal and the person's social
-accounts: Instagram, TikTok, LinkedIn, X and YouTube. Posting and scheduling,
+accounts: Instagram, TikTok, LinkedIn and X. Posting and scheduling,
 reading their comments and DMs, comment-to-DM automations, and carousel and
 video tools built in.
 

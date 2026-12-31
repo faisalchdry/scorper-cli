@@ -35,7 +35,7 @@ try {
     const routes = [
       // Posting intent: a platform name, or post/schedule/publish near social
       // nouns. The skill is the one that knows how to actually do it.
-      [/\b(instagram|tiktok|linkedin|youtube|socials?|reel|carousel)\b/, 'scorper-posting'],
+      [/\b(instagram|tiktok|linkedin|socials?|reel|carousel)\b/, 'scorper-posting'],
       [/\b(post|schedule|publish)\b.*\b(ig|insta|x|twitter|video|photo|image|clip)\b/, 'scorper-posting'],
       // Comment-to-DM automations (ManyChat-style) live in the posting skill.
       [/\b(dms?|auto-?dm|manychat|comment to dm|keyword reply|dm automation)\b/, 'scorper-posting'],

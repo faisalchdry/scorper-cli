@@ -275,7 +275,7 @@ function afterLoginLines(s, isNew) {
   out(`\n${isNew ? 'Account created' : 'Signed in'}: ${s.email}${s.name ? ` (${s.name})` : ''}.`);
   if (unlocked(s)) {
     out(s.status === 'trialing' && s.trial_end ? `Plan: ${s.tier}, free trial until ${String(s.trial_end).slice(0, 10)}${cardless(s) ? ' (no card on file)' : ''}. ${connectOn(s)}.` : `Plan: ${s.tier}. ${connectOn(s)}.`);
-    if (limitedTo(s)) out('AGENT NOTE: this plan (Pro) posts to Instagram only through Scorper. Other socials (TikTok, LinkedIn, X, YouTube) come with Max; if they ask for one, read the price from status plans and offer scorper pay --plan max --interval <month|year>. One mention, no push.');
+    if (limitedTo(s)) out('AGENT NOTE: this plan (Pro) posts to Instagram only through Scorper. Other socials (TikTok, LinkedIn, X) come with Max; if they ask for one, read the price from status plans and offer scorper pay --plan max --interval <month|year>. One mention, no push.');
     out(accountsLine(s));
     // Socials connected = genuinely set up, so celebrate and show what is
     // possible. With none connected, accountsLine already names the next step
@@ -421,13 +421,16 @@ const PLATFORM_ALIASES = {
   linkedin: 'linkedin', li: 'linkedin',
   tiktok: 'tiktok', tt: 'tiktok',
   x: 'twitter', twitter: 'twitter',
-  youtube: 'youtube', yt: 'youtube',
 };
-const PLATFORM_LABELS = { instagram: 'Instagram', linkedin: 'LinkedIn', tiktok: 'TikTok', twitter: 'X', youtube: 'YouTube' };
+const PLATFORM_LABELS = { instagram: 'Instagram', linkedin: 'LinkedIn', tiktok: 'TikTok', twitter: 'X' };
+// YouTube is not part of Scorper Connect. YouTube videos are connected and
+// posted by the person in the Scorper website or app only (YouTube API policy).
+const YOUTUBE_NOTE = 'YouTube is not available from the terminal or an AI agent. YouTube videos are posted from the Scorper website or app: open https://dashboard.scorper.ai/schedule, add the video, tick YouTube and press Post. Instagram, LinkedIn, TikTok and X work from here.';
 
 async function cmdConnect() {
   if (flags.dm) return cmdConnectDm();
   const before = await fetchStatus();
+  if (['youtube', 'yt'].includes(String(positionals[0] || '').toLowerCase())) { out(YOUTUBE_NOTE); return; }
   const platform = PLATFORM_ALIASES[String(positionals[0] || '').toLowerCase()] || null;
   if (platform) {
     // Open the platform's Ayrshare approval DIRECTLY — terminal users are

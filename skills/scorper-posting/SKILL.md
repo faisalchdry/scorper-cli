@@ -1,6 +1,6 @@
 ---
 name: scorper-posting
-description: Post and schedule to the person's social accounts (Instagram, LinkedIn, TikTok, X, YouTube) through Scorper Connect, manage what is already queued, and work their Instagram comments and DMs. Use when they want to post something now, schedule a post, publish a local photo or video, cancel or reschedule something queued, check their calendar, read or reply to comments, send a DM, or run comment-to-DM automations. Trigger words - post to instagram, schedule this, publish, cancel that post, what's scheduled, reply to that comment, DM them, auto DM, comment to DM, ManyChat.
+description: Post and schedule to the person's social accounts (Instagram, LinkedIn, TikTok, X) through Scorper Connect, manage what is already queued, and work their Instagram comments and DMs. Use when they want to post something now, schedule a post, publish a local photo or video, cancel or reschedule something queued, check their calendar, read or reply to comments, send a DM, or run comment-to-DM automations. Trigger words - post to instagram, schedule this, publish, cancel that post, what's scheduled, reply to that comment, DM them, auto DM, comment to DM, ManyChat.
 ---
 
 # Posting and engagement through Scorper Connect
@@ -123,10 +123,16 @@ and stating them beats trying and failing:
   Posting works (text, images, multi-image, PDF documents).
 - **TikTok and X** expose no comments or DMs to Scorper.
 - **Instagram allows 50 published posts per account per 24 hours.**
+- **YouTube is not available through Scorper Connect at all**, on any plan.
+  Never post, schedule, edit or connect YouTube from here, and never work
+  around it with an API key or a script. If they ask, tell them once: YouTube
+  videos are posted by them in the Scorper website or app
+  (https://dashboard.scorper.ai/schedule: add the video, tick YouTube, press
+  Post).
 
 One Scorper plan rule sits next to these: **Pro posts to Instagram only.**
 `status --json` shows it as `connect_platforms: ["instagram"]`. If a Pro
-person asks for TikTok, LinkedIn, X or YouTube, the post comes back "Not
+person asks for TikTok, LinkedIn or X, the post comes back "Not
 posted" naming Max. Tell them once, plainly, and offer either to post the
 Instagram part now or to upgrade (`{{SCORPER_CLI}} pay --plan max --interval
 <month|year>`, price from status `plans`). Never retry the blocked platform.

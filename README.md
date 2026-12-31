@@ -1,7 +1,7 @@
 # scorper
 
 Post directly to your socials from your AI agent (Claude Code, Codex, Cursor
-and more): Instagram, TikTok, LinkedIn, X and YouTube, plus Instagram
+and more): Instagram, TikTok, LinkedIn and X, plus Instagram
 comment-to-DM automations.
 
 ```
